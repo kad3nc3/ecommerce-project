@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
+import { SiteHeader } from "../SiteHeader";
 
 const socialLinks = [
   { name: "Instagram", handle: "@archives.apparel", description: "Quick questions about products, sizing, availability, and orders.", href: "https://www.instagram.com/archives.apparel/?hl=en" },
@@ -18,7 +18,7 @@ export default function ContactPage() {
 
   useEffect(() => {
     const items = document.querySelectorAll<HTMLElement>("[data-reveal]");
-    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => entry.target.classList.toggle("is-visible", entry.isIntersecting)), { threshold: 0.12 });
+    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add("is-visible"); observer.unobserve(entry.target); } }), { threshold: 0.12 });
     items.forEach((item) => observer.observe(item));
     return () => observer.disconnect();
   }, []);
@@ -37,11 +37,8 @@ export default function ContactPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#f7f6f1] px-5 py-5 text-[#171b2e] sm:px-12 sm:py-8">
-      <header className="mx-auto flex max-w-6xl items-center justify-between">
-        <Link href="/" className="flex items-center gap-2.5 text-[17px] font-bold tracking-[-.5px]"><span className="brand-icon grid h-7 w-7 place-items-center rounded-[10px]" />archives</Link>
-        <Link href="/" className="text-xs text-[#777c91] transition-colors hover:text-[#171b2e]">← Back home</Link>
-      </header>
+    <main className="site-page contact-page min-h-screen bg-[#f7f6f1] px-5 py-5 text-[#171b2e] sm:px-12 sm:py-8">
+      <SiteHeader />
 
       <section className="mx-auto max-w-6xl py-20 sm:py-28">
         <div data-reveal className="reveal grid gap-8 sm:grid-cols-[1fr_.8fr] sm:items-end">

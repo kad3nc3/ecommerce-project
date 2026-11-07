@@ -25,9 +25,9 @@ export default function CheckoutPage() {
   const overCartLimit = subtotal > MAX_CART_SUBTOTAL;
   const completeOrder = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); if (!stockIssues.length && !overCartLimit) setSubmitted(true); };
 
-  if (!items.length) return <main className="grid min-h-screen place-items-center bg-gradient-to-br from-[#fbfaf6] via-[#f4f3f8] to-[#e9ecf9] px-6 text-[#171b2e]"><div className="text-center"><p className="text-[10px] font-bold uppercase tracking-[2px] text-[#8a8e9e]">Archives checkout</p><h1 className="mt-4 font-serif text-5xl">Your cart is empty.</h1><Link href="/#shop" className="mt-8 inline-flex rounded-[14px] bg-[#171b2e] px-6 py-4 text-xs font-semibold text-white">Return to the collection</Link></div></main>;
+  if (!items.length) return <main className="site-page checkout-page grid min-h-screen place-items-center bg-gradient-to-br from-[#fbfaf6] via-[#f4f3f8] to-[#e9ecf9] px-6 text-[#171b2e]"><div className="text-center"><p className="text-[10px] font-bold uppercase tracking-[2px] text-[#8a8e9e]">Archives checkout</p><h1 className="mt-4 font-serif text-5xl">Your cart is empty.</h1><Link href="/#shop" className="archive-primary mt-8 inline-flex rounded-[14px] bg-[#171b2e] px-6 py-4 text-xs font-semibold text-white">Return to the collection</Link></div></main>;
 
-  return <main className="min-h-screen bg-gradient-to-br from-[#fbfaf6] via-[#f4f3f8] to-[#e9ecf9] text-[#171b2e]">
+  return <main className="site-page checkout-page min-h-screen bg-gradient-to-br from-[#fbfaf6] via-[#f4f3f8] to-[#e9ecf9] text-[#171b2e]">
     <header className="border-b border-[#1e2341]/10 bg-white/45 px-5 py-5 backdrop-blur sm:px-10"><div className="mx-auto flex max-w-6xl items-center justify-between"><Link href="/" className="font-serif text-2xl">archives.</Link><Link href="/" className="text-xs text-[#747989] transition hover:text-[#171b2e]">Return to store</Link></div></header>
     <form onSubmit={completeOrder} className="mx-auto grid max-w-6xl gap-14 px-5 py-12 lg:grid-cols-[1.1fr_.9fr] lg:gap-20 lg:px-10 lg:py-16">
       <div className="space-y-10">

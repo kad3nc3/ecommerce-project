@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SiteHeader } from "../SiteHeader";
 
 const questions = [
   {
@@ -41,14 +42,8 @@ const questions = [
 
 export default function FAQPage() {
   return (
-    <main className="min-h-screen bg-[#f7f6f1] px-5 py-5 text-[#171b2e] sm:px-12 sm:py-8">
-      <header className="mx-auto flex max-w-6xl items-center justify-between">
-        <Link href="/" className="flex items-center gap-2.5 text-[17px] font-bold tracking-[-.5px]">
-          <span className="brand-icon grid h-7 w-7 place-items-center rounded-[10px]" />
-          archives
-        </Link>
-        <Link href="/" className="text-xs text-[#777c91] transition-colors hover:text-[#171b2e]">← Back home</Link>
-      </header>
+    <main className="site-page faq-page min-h-screen bg-[#f7f6f1] px-5 py-5 text-[#171b2e] sm:px-12 sm:py-8">
+      <SiteHeader />
 
       <section className="mx-auto grid max-w-6xl gap-12 py-20 sm:grid-cols-[.75fr_1.25fr] sm:gap-20 sm:py-28">
         <div>
